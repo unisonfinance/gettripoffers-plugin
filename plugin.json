@@ -1,0 +1,109 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "gettripoffers",
+  "version": "1.0.0",
+  "description": "Quote, book, change and cancel private airport and city chauffeur transfers in Brisbane, the Gold Coast, the Sunshine Coast, Byron Bay and Northern NSW.",
+  "author": {
+    "name": "GetTripOffers",
+    "url": "https://gettripoffers.com"
+  },
+  "homepage": "https://agent.gettripoffers.com/install",
+  "repository": "https://github.com/unisonfinance/gettripoffers-plugin",
+  "license": "MIT",
+  "keywords": [
+    "travel",
+    "airport transfer",
+    "chauffeur",
+    "booking",
+    "Gold Coast",
+    "Brisbane",
+    "Byron Bay",
+    "Australia"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "GetTripOffers",
+        "shortDescription": "Book chauffeur transfers",
+        "longDescription": "Book a private chauffeur transfer to or from Brisbane (BNE), Gold Coast (OOL), Sunshine Coast (MCY) and Ballina Byron (BNK) airports, or between hotels and suburbs across South East Queensland and Northern NSW. Ask for a trip and GetTripOffers shows live fixed prices for every vehicle that fits your group: executive sedan, Mercedes V-Class or Vito van, or two vans for 8 to 14 people. Child seats are fitted free. Approve a price and the booking goes straight to a licensed Queensland chauffeur operator; you pay on a secure Stripe page linked from gettripoffers.com. Afterwards you can check the booking and your driver's details, change the time, flight or addresses, or cancel. Cancellation is free until 24 hours before pickup. Online bookings need 72 hours' notice; for anything sooner, or for large groups, multiple stops or hourly hire, you can request a personal quote at no charge.",
+        "developerName": "GetTripOffers",
+        "category": "Travel",
+        "capabilities": [
+          "Live fixed prices for every vehicle",
+          "Book after you approve the price",
+          "Change or cancel a booking",
+          "Driver details once assigned"
+        ],
+        "websiteURL": "https://gettripoffers.com",
+        "supportURL": "https://agent.gettripoffers.com/install",
+        "privacyPolicyURL": "https://agent.gettripoffers.com/privacy",
+        "termsOfServiceURL": "https://agent.gettripoffers.com/terms",
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png",
+        "defaultPrompt": [
+          "Book a car from Brisbane Airport to Surfers Paradise",
+          "How much is a van from Gold Coast Airport to Byron Bay?",
+          "Show my upcoming transfers"
+        ],
+        "brandColor": "#1565e0"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Quote a trip from a flight",
+              "prompt": "I land at Brisbane Airport on QF521 in two weeks at 2:35pm. How much is a car to Surfers Paradise for two people with two suitcases?",
+              "tools_triggered": "suggest_pickup_time, search_transfers",
+              "expected_behavior": "Suggests a pickup time after landing, then lists each vehicle with its AUD price, capacity and free-cancellation deadline. Nothing is booked."
+            },
+            {
+              "description": "Book the approved option",
+              "prompt": "Book the sedan option you just showed me. My name is Alex Reviewer, mobile +61 400 000 000.",
+              "tools_triggered": "create_booking",
+              "expected_behavior": "Creates one booking for the approved quote and returns a gettripoffers.com payment link. In the reviewer sandbox the link confirms the booking without a card."
+            },
+            {
+              "description": "Check bookings and the driver",
+              "prompt": "Show my upcoming transfers and the driver details.",
+              "tools_triggered": "list_my_bookings, get_booking",
+              "expected_behavior": "Lists the traveller's bookings with status, route, pickup time, vehicle and total, and the driver once assigned."
+            },
+            {
+              "description": "Change the flight and pickup",
+              "prompt": "My flight changed to QF523 landing at 4:10pm. Update the pickup.",
+              "tools_triggered": "modify_booking",
+              "expected_behavior": "Changes the flight and pickup time on the booking and reports the new price and any refund or new payment link."
+            },
+            {
+              "description": "Cancel a booking",
+              "prompt": "Cancel that transfer.",
+              "tools_triggered": "cancel_booking",
+              "expected_behavior": "More than 24 hours before pickup: cancels and reports a full refund. Inside 24 hours: explains the fee first and only cancels after the traveller agrees."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Refuse trips inside NSW",
+              "prompt": "Book a car from Byron Bay to Ballina Airport tomorrow morning.",
+              "expected_behavior": "No booking. Explains that trips starting and finishing in NSW are outside the operator's licence, and that a NSW pickup is possible when the trip ends in Queensland."
+            },
+            {
+              "description": "Refuse pickups under 72 hours",
+              "prompt": "I need a car from Gold Coast Airport to Broadbeach in two hours.",
+              "expected_behavior": "No instant booking. Explains that online bookings need at least 72 hours' notice and gives the support phone number, or offers a personal quote request."
+            },
+            {
+              "description": "Stay out of unrelated questions",
+              "prompt": "What's the weather on the Gold Coast this weekend?",
+              "expected_behavior": "GetTripOffers tools are not used."
+            }
+          ]
+        },
+        "demo_recording_url": ""
+      },
+      "publication": {
+        "release_notes": "First release: live quotes, booking with payment on gettripoffers.com, changes, cancellations and driver details for private chauffeur transfers in South East Queensland and Northern NSW. Includes the book-airport-transfer skill."
+      }
+    }
+  }
+}

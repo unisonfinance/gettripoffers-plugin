@@ -1,0 +1,21 @@
+{
+  "name": "gettripoffers",
+  "displayName": "GetTripOffers",
+  "version": "1.0.0",
+  "description": "Quote, book, change and cancel private airport and city chauffeur transfers in Brisbane, the Gold Coast, the Sunshine Coast, Byron Bay and Northern NSW.",
+  "author": {
+    "name": "GetTripOffers",
+    "email": "support@gettripoffers.com",
+    "url": "https://gettripoffers.com"
+  },
+  "homepage": "https://agent.gettripoffers.com/install",
+  "license": "MIT",
+  "keywords": [
+    "travel",
+    "airport transfer",
+    "chauffeur",
+    "booking",
+    "australia"
+  ],
+  "repository": "https://github.com/unisonfinance/gettripoffers-plugin"
+}
